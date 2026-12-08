@@ -22,14 +22,14 @@ An agent cannot mark a task as finished simply by passing standard type checks o
 * **Automation:** End-to-end execution must be proven with actual sample outputs.
 * This evidence is *collected* by the agent that built the change — it is not self-graded. See Rule 3.
 
-### 2. Test Like a Real User
+### 2. Realistic User Verification
 Static tests can still pass while missing intent. Agents must use what they built as a real human would:
-* Utilize **Feature Maps** (user-centric mappings of application features) to navigate applications accurately.
-* Run `/verify` flows and save successful steps into reusable project skills.
+* Utilize **Feature Maps** (user-centric mappings of application features, see `/feature-maps/`) to navigate applications accurately.
+* Optionally, save a verification flow that works as a reusable skill/command in your own project once you've adopted this template — this repo doesn't ship one.
 
 ### 3. Separate the Builder from the Grader
 Agents skew positive when evaluating their own work and often write tests that repeat their code.
-* Run a separate agent, model, or fresh context session (`/codereview`) to audit pull requests and generated artifacts.
+* Run a separate agent, model, or fresh context session to audit pull requests and generated artifacts — a project-specific code review command works well here.
 * Never let the generative context judge its own output.
 
 ### 4. Safety Gates (1-Way vs. 2-Way Doors)
